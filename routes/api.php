@@ -1,13 +1,15 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\PostController;
 use Illuminate\Support\Facades\Route;
 
-// Публичные маршруты (без авторизации)
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
-// Защищённые маршруты (требуют токен)
 Route::middleware('auth:sanctum')->group(function () {
-    // Здесь позже добавим маршруты для постов
+    // Посты
+    Route::post('/posts', [PostController::class, 'store']);
+    Route::get('/posts', [PostController::class, 'index']);
+    Route::get('/my-posts', [PostController::class, 'myPosts']);
 });
