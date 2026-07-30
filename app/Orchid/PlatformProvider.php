@@ -10,6 +10,7 @@ use Orchid\Platform\OrchidServiceProvider;
 use Orchid\Screen\Actions\Menu;
 use Orchid\Support\Color;
 
+
 class PlatformProvider extends OrchidServiceProvider
 {
     /**
@@ -34,6 +35,10 @@ class PlatformProvider extends OrchidServiceProvider
     public function menu(): array
     {
         return [
+            Menu::make('Post')
+                ->icon('bs.book')
+                ->route('platform.posts')
+                ->title('Контент'),
             Menu::make('Get Started')
                 ->icon('bs.book')
                 ->title('Navigation')
