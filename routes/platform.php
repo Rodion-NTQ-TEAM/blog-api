@@ -19,6 +19,7 @@ use App\Orchid\Screens\User\UserListScreen;
 use App\Orchid\Screens\User\UserProfileScreen;
 use Illuminate\Support\Facades\Route;
 use Tabuna\Breadcrumbs\Trail;
+use App\Orchid\Screens\PostScreen;
 
 /*
 |--------------------------------------------------------------------------
@@ -84,6 +85,11 @@ use Tabuna\Breadcrumbs\Trail;
         ->breadcrumbs(fn (Trail $trail) => $trail
             ->parent('platform.index')
             ->push(__('Roles'), route('platform.systems.roles')));
+
+    // Platform > Posts
+    Route::screen('posts', PostScreen::class)->name('platform.posts');
+    Route::screen('posts/create', PostScreen::class)->name('platform.posts.create');
+    Route::screen('posts/{post}/edit', PostScreen::class)->name('platform.posts.edit');
 
     // Example...
     Route::screen('example', ExampleScreen::class)
